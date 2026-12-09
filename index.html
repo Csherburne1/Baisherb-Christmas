@@ -221,7 +221,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   }).sort((a,b)=>b.wins-a.wins||b.venmo-a.venmo);
   const top = Math.max(1,...stats.map(s=>s.wins));
   const decided = DAYS.filter(d=>KIDS[d[3]]).length;
-  document.getElementById("lbsub").textContent = `${decided} challenges won so far. Who will take the crown on Christmas morning?`;
+  document.getElementById("lbsub").textContent = `${decided} challenges won so far. Who will win the crown on Dec 27th?`;
   const ord = ["1st","2nd","3rd","4th","5th"];
   let place = 0;
   document.getElementById("podium").innerHTML = stats.map((s,i)=>{
