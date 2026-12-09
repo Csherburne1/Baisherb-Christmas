@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baisherb Christmas Countdown</title>
+<meta name="claude:search" content="A family Christmas countdown page that tracks 25 days of silly daily challenges, their prizes and winners. It has a leaderboard, a live countdown to Christmas, and a grid of 25 day cards. Bold red and pink HO HO HO pattern with little Christmas trees, like festive wrapping paper, with a cool Santa in sunglasses blowing a bubblegum bubble.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, silly, warm family fun
+   IDEA: a sheet of HO HO HO wrapping paper with gift tags pinned on it
+   PICTURE: chunky HO lettering with trees inside every O, plus a live countdown tag
+   COLOUR and TYPE: cherry red, bubblegum pink, blush ground; Lilita One + Nunito
+   LAYOUT: wrapping paper hero, leaderboard podium, 25 gift tag grid */
+:root{color-scheme:light dark;--bg:light-dark(#fbeff1,#2a0d12);--card:light-dark(#fff,#3d1219);--ink:light-dark(#3a0b10,#ffe9ee);--soft:light-dark(#8a4a55,#e9b3c0);--red:#e1352b;--pink:#e46ea0;--line:light-dark(#f2cdd6,#5a1f29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:#fbeff1;min-height:440px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(24px,4vw,56px);padding:56px 16px}
+.santa{position:relative;width:min(400px,86vw);aspect-ratio:1;border-radius:32px;border:8px solid #fff;box-shadow:0 12px 0 var(--red),0 24px 50px rgba(120,10,30,.3);overflow:hidden;transform:rotate(3deg);animation:bob 3.5s ease-in-out infinite}
+.santa img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.hero{padding:40px 14px 36px;gap:28px;min-height:0}.santa{width:min(280px,78vw);border-width:6px}.tag{padding:22px 18px 20px}.count div{min-width:0;flex:1;padding:8px 10px}.count span{font-size:12px;white-space:nowrap}}
+@keyframes bob{50%{transform:rotate(1deg) translateY(-8px)}}
+.hero svg.paper{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:relative;background:#fff;border:5px solid var(--red);border-radius:28px;padding:26px clamp(20px,4vw,44px) 24px;text-align:center;max-width:640px;box-shadow:0 12px 0 var(--pink),0 24px 50px rgba(120,10,30,.25);transform:rotate(-1.5deg);color:#3a0b10}
+.tag::before{content:"";position:absolute;top:-22px;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#fbeff1;border:5px solid var(--red)}
+.tag small{display:block;font-weight:800;color:var(--pink);font-size:15px;letter-spacing:.02em}
+.tag h1{font-size:clamp(38px,7vw,64px);color:var(--red)}
+.tag h1 span{color:var(--pink)}
+.tag p{margin:10px 0 0;font-weight:700;color:#8a4a55}
+.count{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.count div{background:var(--red);color:#fff;border-radius:16px;padding:8px 16px;min-width:88px}
+.count b{display:block;font:400 clamp(30px,5vw,42px)/1 "Lilita One",sans-serif}
+.count span{font-size:13px;font-weight:800}
+.count div:nth-child(2){background:var(--pink)}
+</style>
+<header class="hero">
+  <svg class="paper" aria-hidden="true">
+    <defs>
+      <symbol id="tree" viewBox="0 0 40 52"><path d="M20 0 33 16H26L37 30H28L40 44H23V52H17V44H0L12 30H3L14 16H7Z"/></symbol>
+      <g id="ho">
+        <path d="M0 6h20v34h22V6h20v92H42V58H20v40H0Z"/>
+        <rect x="70" y="0" width="78" height="104" rx="38"/>
+      </g>
+      <pattern id="hoho" width="330" height="250" patternUnits="userSpaceOnUse">
+        <g fill="#e1352b"><use href="#ho" x="8" y="10"/></g>
+        <use href="#tree" x="96" y="32" width="42" height="56" fill="#e46ea0"/>
+        <g fill="#e46ea0" transform="rotate(-8 245 60)"><use href="#ho" x="170" y="6"/></g>
+        <use href="#tree" x="258" y="18" width="42" height="56" fill="#e1352b" transform="rotate(-8 245 60)"/>
+        <g id="r2">
+          <g fill="#e46ea0" transform="rotate(6 80 185)"><use href="#ho" x="-60" y="132"/></g>
+          <use href="#tree" x="28" y="154" width="42" height="56" fill="#e1352b" transform="rotate(6 80 185)"/>
+        </g>
+        <use href="#r2" x="330"/>
+        <g fill="#e1352b"><use href="#ho" x="100" y="138"/></g>
+        <use href="#tree" x="188" y="160" width="42" height="56" fill="#e46ea0"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#hoho)"/>
+  </svg>
+  <div class="tag">
+    <small>25 days of silly family fun</small>
+    <h1>The Baisherb <span>Christmas</span> Countdown</h1>
+    <p>A Baisden and Sherburne family tradition (at least this year)</p>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="santa"><img src="santa.jpg" alt="Santa in sunglasses blowing a pink bubble and throwing a peace sign"></div>
+</header>
+
+<style>
+.lb h2{font-size:clamp(32px,5vw,46px);color:var(--red);margin-bottom:6px}
+.lb .sub{color:var(--soft);font-weight:700;margin:0 0 24px}
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.kid{background:var(--card);border:4px solid var(--c);border-radius:24px;padding:20px 22px;position:relative;box-shadow:0 8px 0 var(--c)}
+.kid.lead::after{content:"LEADER";position:absolute;top:-14px;right:18px;background:var(--red);color:#fff;font:400 15px/1 "Lilita One",sans-serif;padding:7px 12px;border-radius:999px;transform:rotate(4deg)}
+.kid .rank{font:400 18px/1 "Lilita One",sans-serif;color:var(--c)}
+.kid h3{font-size:40px;margin:4px 0 10px}
+.kid .wins{display:flex;align-items:baseline;gap:8px}
+.kid .wins b{font:400 54px/1 "Lilita One",sans-serif;color:var(--c)}
+.kid .wins span{font-weight:800}
+.bar{height:14px;border-radius:99px;background:var(--line);margin:12px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .8s}
+.kid .loot{font-weight:700;color:var(--soft);font-size:15px}
+.kid .loot strong{color:var(--ink)}
+@media(max-width:600px){
+  .podium{gap:14px}
+  .kid{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:14px 18px;border-width:3px;box-shadow:0 5px 0 var(--c)}
+  .kid .rank{font-size:15px;grid-column:1}
+  .kid h3{font-size:30px;margin:2px 0 0;grid-column:1}
+  .kid .wins{grid-column:2;grid-row:1/3;flex-direction:column;align-items:center;gap:0}
+  .kid .wins b{font-size:44px}
+  .kid .wins span{font-size:13px}
+  .kid .bar,.kid .loot{grid-column:1/-1}
+  .kid .bar{height:10px;margin:10px 0 6px}
+  .kid.lead::after{font-size:13px;top:-12px;right:auto;left:110px}
+}
+</style>
+<section class="band lb"><div class="wrap">
+  <h2>Leaderboard</h2>
+  <p class="sub" id="lbsub"></p>
+  <div class="podium" id="podium"></div>
+</div></section>
+
+<style>
+.days{background:var(--red);color:#fff}
+.days h2{font-size:clamp(32px,5vw,46px)}
+.days .sub{font-weight:700;opacity:.9;margin:6px 0 24px}
+.cal{max-width:560px;margin:0 auto;background:#fff;border-radius:28px;padding:clamp(12px,3vw,20px);box-shadow:0 10px 0 #a8211a}
+.doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.6vw,10px)}
+.door{position:relative;aspect-ratio:1;border:0;border-radius:14px;cursor:pointer;font:400 clamp(20px,6vw,30px)/1 "Lilita One",sans-serif;color:#fff;background:var(--pink);display:grid;place-items:center;padding:0;overflow:hidden;transition:transform .15s}
+.door:active{transform:scale(.94)}
+.door:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.door.wrapped::before,.door.wrapped::after{content:"";position:absolute;background:rgba(255,255,255,.35)}
+.door.wrapped::before{left:50%;top:0;bottom:0;width:8px;margin-left:-4px}
+.door.wrapped::after{top:50%;left:0;right:0;height:8px;margin-top:-4px}
+.door.wrapped span{position:relative;z-index:1}
+.door.open{background:#fbeff1;color:var(--red);box-shadow:inset 0 0 0 3px var(--c,#f2cdd6)}
+.door.open i{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);font:800 clamp(9px,2.4vw,12px)/1 Nunito,sans-serif;font-style:normal;color:#fff;background:var(--c,#b07a85);border-radius:99px;padding:3px 6px;white-space:nowrap}
+.door.open span{margin-top:-10px}
+.btitle{margin:16px 0 8px;text-align:center;font:400 20px/1.1 "Lilita One",sans-serif;color:var(--red)}
+.doors.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.doors.two .door{aspect-ratio:auto;height:clamp(64px,18vw,84px)}
+.door.fam{background:#2f9e6a}
+.door span em{font-style:normal;font-size:.72em}
+.door span small{display:block;font-size:.5em;opacity:.9}
+.door.xmas{background:#ffd84d;color:var(--red)}
+.door.today{box-shadow:0 0 0 4px #ffd84d}
+.door.open.today{box-shadow:inset 0 0 0 3px var(--c,#f2cdd6),0 0 0 4px #ffd84d}
+.door.sel{transform:translateY(-3px);outline:3px solid var(--ink,#3a0b10);outline-offset:2px}
+.detail{margin-top:14px;background:#fbeff1;color:#3a0b10;border-radius:18px;padding:16px 18px;min-height:110px}
+.detail small{font:400 16px/1 "Lilita One",sans-serif;color:var(--pink)}
+.detail h3{font-size:26px;color:var(--red);margin:4px 0 6px}
+.detail p{margin:0;font-weight:700;color:#8a4a55}
+.detail .win{display:inline-block;margin-top:10px;border-radius:99px;padding:6px 14px;font-weight:800;color:#fff;background:var(--c,#b07a85)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:14px;font-size:13px;font-weight:800;color:#8a4a55}
+.detail .more{display:inline-block;margin:10px 0 0 8px;border-radius:99px;padding:6px 14px;font-weight:800;color:var(--red);border:2px solid var(--red);text-decoration:none}
+.ml h2{font-size:clamp(32px,5vw,46px);color:var(--red)}
+.ml .sub{color:var(--soft);font-weight:700;margin:6px 0 22px}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.story{background:var(--card);border:4px solid var(--c);border-radius:24px;padding:18px 20px;box-shadow:0 6px 0 var(--c)}
+.story h3{font-size:28px;color:var(--c);margin-bottom:8px}
+.story .txt{font-size:17px;line-height:1.7;margin:0;white-space:pre-line}
+.story mark{background:var(--c);color:#fff;border-radius:8px;padding:1px 7px;font-weight:800}
+.story .wait{color:var(--soft);font-weight:700;margin:0}
+.story details{margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.story summary{cursor:pointer;font-weight:800;color:var(--c);min-height:32px}
+.story dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:15px}
+.story dt{color:var(--soft);font-weight:700}.story dd{margin:0;font-weight:800}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);vertical-align:-1px;margin-right:5px}
+.foot{text-align:center;color:var(--soft);font-weight:700;padding-bottom:40px}
+.foot b{font-family:"Lilita One",sans-serif;font-weight:400;color:var(--red);font-size:22px;display:block}
+</style>
+<section class="band days"><div class="wrap">
+  <h2>The Countdown</h2>
+  <p class="sub">Tap any day to see the challenge and who won. Wrapped days are still to come.</p>
+  <div class="cal" id="list">
+    <div class="doors" id="doors"></div>
+    <p class="btitle">🎉 Bonus days 🎉</p>
+    <div class="doors two" id="bonus"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div></section>
+
+<section class="band ml" id="tales" hidden><div class="wrap"><div class="stories" id="stories"></div></div></section>
+
+<footer class="band foot"><div class="wrap">
+  <b>For unto you is born this day a Savior</b>
+  Luke 2:11 &middot; Merry Christmas, Baisherbs!
+</div></footer>
+
+<script>
+{
+  // Update this list each day: [day, challenge, prize, winner]
+  // Winner: a name, "Pending", or "" for no winner
+  const DAYS = [
+    [1,"Christmas Spirit GIF","$10 Venmo","Jake"],
+    [2,"Christmas Hot Takes","Just for fun 🎄",""],
+    [3,"Christmas Carol Challenge","$20 Venmo","Emma"],
+    [4,"Name That Christmas Song","$5 Venmo","Colt"],
+    [5,"Christmas Scavenger Hunt","$10 Chick-fil-A","Jake"],
+    [6,"Jesus' Birth Story Reflection","Faith Sunday ✝️",""],
+    [7,"Christmas Caption Contest","No winner 🎄",""],
+    [8,"Candy Cane Jar Guess","$10 Venmo","Jake"]
+  ];
+
+  const STORIES = null;
+  const KIDS = {Jake:"#e1352b",Emma:"#e46ea0",Colt:"#2f9e6a"};
+
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const money = p => { const m = /\$(\d+(?:\.\d+)?)/.exec(p); return m ? +m[1] : 0; };
+
+  // countdown
+  const now = new Date();
+  let xmas = new Date(now.getFullYear(),11,25);
+  if (now.getMonth()===11 && now.getDate()>25) xmas = new Date(now.getFullYear()+1,11,25);
+  const today0 = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const daysLeft = Math.round((xmas-today0)/864e5);
+  const todayNum = now.getMonth()===11 && now.getDate()<=27 ? now.getDate() : 0;
+  const sleeps = daysLeft===0 ? "" : `<div><b>${daysLeft}</b><span>${daysLeft===1?"sleep":"sleeps"} till Christmas</span></div>`;
+  document.getElementById("count").innerHTML = daysLeft===0
+    ? `<div><b>🎄</b><span>Merry Christmas!</span></div>`
+    : sleeps + `<div><b>${DAYS.length}</b><span>challenges sent</span></div>`;
+
+  // leaderboard
+  const stats = Object.keys(KIDS).map(n=>{
+    const won = DAYS.filter(d=>d[3]===n);
+    const venmo = won.filter(d=>/venmo/i.test(d[2])).reduce((a,d)=>a+money(d[2]),0);
+    const other = won.filter(d=>!/venmo/i.test(d[2])).map(d=>d[2]);
+    return {n,wins:won.length,venmo,other};
+  }).sort((a,b)=>b.wins-a.wins||b.venmo-a.venmo);
+  const top = Math.max(1,...stats.map(s=>s.wins));
+  const decided = DAYS.filter(d=>KIDS[d[3]]).length;
+  document.getElementById("lbsub").textContent = `${decided} challenges won so far. Who will take the crown on Christmas morning?`;
+  const ord = ["1st","2nd","3rd","4th","5th"];
+  let place = 0;
+  document.getElementById("podium").innerHTML = stats.map((s,i)=>{
+    if (i>0 && s.wins<stats[i-1].wins) place=i;
+    const loot = [s.venmo?`<strong>$${s.venmo}</strong> in Venmo`:"", ...s.other.map(o=>`<strong>${esc(o)}</strong>`)].filter(Boolean).join(" + ") || "No loot yet, keep going!";
+    return `<div class="kid${place===0&&s.wins>0?" lead":""}" style="--c:${KIDS[s.n]}">
+      <div class="rank">${ord[place]} place</div>
+      <h3>${esc(s.n)}</h3>
+      <div class="wins"><b>${s.wins}</b><span>${s.wins===1?"win":"wins"}</span></div>
+      <div class="bar"><i style="width:${s.wins/top*100}%"></i></div>
+      <div class="loot">${loot}</div></div>`;
+  }).join("");
+
+  // advent calendar view
+  const byDay = {}; DAYS.forEach(d=>byDay[d[0]]=d);
+  const doorsEl = document.getElementById("doors"), detEl = document.getElementById("detail");
+  const doors = [];
+  const bonus = [];
+  for (let n=1;n<=27;n++){
+    const d = byDay[n], w = d ? d[3] : "";
+    const c = KIDS[w] ? KIDS[w] : /pending/i.test(w||"") ? "#c48a00" : "";
+    const cls = (d?"open":"wrapped") + (n===25&&!d?" xmas":"") + (n===27&&!d?" fam":"") + (n===todayNum?" today":"");
+    const tag = d ? `<i>${KIDS[w]?esc(w):/pending/i.test(w)?"⏳":"All 🎄"}</i>` : "";
+    const label = n===25&&!d ? "25🎄" : n===27&&!d ? `<small>Dec 27</small><em>All together! 🎉</em>` : n>25&&!d ? `<small>Dec</small>${n}` : n;
+    (n>25?bonus:doors).push(`<button type="button" class="door ${cls}" data-n="${n}" ${c?`style="--c:${c}"`:""} aria-label="Day ${n}"><span>${label}</span>${tag}</button>`);
+  }
+  doorsEl.innerHTML = doors.join("");
+  document.getElementById("bonus").innerHTML = bonus.join("");
+  const show = n => {
+    document.querySelectorAll(".door").forEach(b=>b.classList.toggle("sel", +b.dataset.n===n));
+    const d = byDay[n];
+    if (!d){
+      detEl.innerHTML = n===25
+        ? `<small>Day 25</small><h3>Christmas Day! 🎄</h3><p>Jesus is born. The best gift of all.</p>`
+        : n===27 ? `<small>December 27</small><h3>All together! 🎉</h3><p>The whole Baisherb crew under one roof for a family competition. Details are top secret for now!</p>`
+        : n===26 ? `<small>December 26</small><h3>Bonus day 🎁</h3><p>No peeking! This one is coming soon.</p>`
+        : `<small>Day ${n}</small><h3>Still wrapped 🎁</h3><p>No peeking! This challenge is coming soon.</p>`;
+      return;
+    }
+    const w = d[3];
+    const win = KIDS[w] ? `<span class="win" style="--c:${KIDS[w]}">🏆 ${esc(w)} won!</span>`
+      : /pending/i.test(w) ? `<span class="win" style="--c:#c48a00">⏳ Winner pending</span>`
+      : `<span class="win">Everybody wins</span>`;
+    const more = d[4] ? `<a class="more" href="#${d[4]}">📖 Read the stories</a>` : "";
+    detEl.innerHTML = `<small>Day ${n}</small><h3>${esc(d[1])}</h3><p>Prize: ${esc(d[2])}</p>${win}${more}`;
+  };
+  document.getElementById("list").addEventListener("click", e=>{ const b=e.target.closest(".door"); if(b) show(+b.dataset.n); });
+  const last = DAYS.length ? Math.max(...DAYS.map(d=>d[0])) : 1;
+  show(byDay[todayNum] ? todayNum : last);
+  document.getElementById("legend").innerHTML = Object.entries(KIDS).map(([k,c])=>`<span><b style="--c:${c}"></b>${esc(k)}</span>`).join("");
+
+  // Stories section (hidden until there's something to show)
+  if (STORIES) document.getElementById("stories").innerHTML = Object.keys(STORIES.answers).map(k=>{
+    const a = STORIES.answers[k] || [];
+    const c = KIDS[k] || "#b07a85";
+    let body;
+    if (STORIES.story && a.length){
+      const txt = esc(STORIES.story).replace(/\[(\d+)\]/g,(m,i)=>a[i-1]?`<mark>${esc(a[i-1])}</mark>`:"____");
+      body = `<p class="txt">${txt}</p>`;
+    } else body = `<p class="wait">${a.length?"Answers are in! Story reveal coming tonight 👀":"Story coming tonight 🎅🏼"}</p>`;
+    const list = a.length && STORIES.story ? `<details><summary>${esc(k)}'s answers</summary><dl>${STORIES.prompts.map((p,i)=>`<dt>${esc(p)}</dt><dd>${esc(a[i]||"")}</dd>`).join("")}</dl></details>` : "";
+    return `<div class="story" style="--c:${c}"><h3>${esc(k)}</h3>${body}${list}</div>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
