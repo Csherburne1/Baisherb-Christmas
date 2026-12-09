@@ -172,7 +172,11 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   </div>
 </div></section>
 
-<section class="band ml" id="tales" hidden><div class="wrap"><div class="stories" id="stories"></div></div></section>
+<section class="band ml" id="tales"><div class="wrap">
+  <h2>Day 9 Mad Libs Stories 🤣</h2>
+  <p class="sub">Everyone sends their words in secret. Tonight we find out what ridiculous story they made!</p>
+  <div class="stories" id="stories"></div>
+</div></section>
 
 <footer class="band foot"><div class="wrap">
   <b>For unto you is born this day a Savior</b>
@@ -191,10 +195,17 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     [5,"Christmas Scavenger Hunt","$10 Chick-fil-A","Jake"],
     [6,"Jesus' Birth Story Reflection","Faith Sunday ✝️",""],
     [7,"Christmas Caption Contest","No winner 🎄",""],
-    [8,"Candy Cane Jar Guess","$10 Venmo","Jake"]
+    [8,"Candy Cane Jar Guess","$10 Venmo","Jake"],
+    [9,"Christmas Mad Libs","$20 DoorDash gift card","Pending","tales"]
   ];
 
-  const STORIES = null;
+  // Day 9 Mad Libs. In the story, write the blanks as [1] through [10]
+  // in the same order as the prompts. Leave story "" until the reveal.
+  const STORIES = {
+    prompts: ["A noun","An adjective","A verb ending in ING","A silly action","A type of food","An animal","A place","An unusual gift","A number","A surprised yell"],
+    story: "",
+    answers: { Jake: [], Emma: [], Colt: [] }
+  };
   const KIDS = {Jake:"#e1352b",Emma:"#e46ea0",Colt:"#2f9e6a"};
 
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -281,7 +292,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     if (STORIES.story && a.length){
       const txt = esc(STORIES.story).replace(/\[(\d+)\]/g,(m,i)=>a[i-1]?`<mark>${esc(a[i-1])}</mark>`:"____");
       body = `<p class="txt">${txt}</p>`;
-    } else body = `<p class="wait">${a.length?"Answers are in! Story reveal coming tonight 👀":"Story coming tonight 🎅🏼"}</p>`;
+    } else body = `<p class="wait">${a.length?"Answers are in! Story reveal coming tonight 👀":"Waiting on answers… deadline is 8 PM tonight ⏰"}</p>`;
     const list = a.length && STORIES.story ? `<details><summary>${esc(k)}'s answers</summary><dl>${STORIES.prompts.map((p,i)=>`<dt>${esc(p)}</dt><dd>${esc(a[i]||"")}</dd>`).join("")}</dl></details>` : "";
     return `<div class="story" style="--c:${c}"><h3>${esc(k)}</h3>${body}${list}</div>`;
   }).join("");
