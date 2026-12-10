@@ -151,6 +151,13 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 .story h3{font-size:28px;color:var(--c);margin-bottom:8px}
 .story .st{font:400 22px/1.15 "Lilita One",sans-serif;margin:0 0 10px}
 .story .txt{font-size:17px;line-height:1.7;margin:0 0 10px}
+.story.award{border-color:#f2b705;box-shadow:0 6px 0 #f2b705;background:linear-gradient(#fff8d6,var(--card) 180px)}
+.ribbon{display:inline-block;background:#f2b705;color:#3a0b10;font:400 16px/1 "Lilita One",sans-serif;border-radius:999px;padding:8px 14px;white-space:nowrap;margin-bottom:10px}
+.story .note{font-weight:700;color:var(--soft);margin:0 0 12px}
+.story details.more-story{border:0;padding:0;margin:0}
+.story details.more-story summary{display:inline-block;margin:4px 0 12px;background:var(--c);color:#fff;border-radius:999px;padding:8px 16px;list-style:none;min-height:0}
+.story details.more-story summary::-webkit-details-marker{display:none}
+.story details.more-story[open] summary{display:none}
 .story mark{background:var(--c);color:#fff;border-radius:8px;padding:1px 7px;font-weight:800}
 .story .wait{color:var(--soft);font-weight:700;margin:0}
 .story details{margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
@@ -175,7 +182,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 
 <section class="band ml" id="tales"><div class="wrap">
   <h2>Day 9 Mad Libs Stories 🤣</h2>
-  <p class="sub">Everyone sends their words in secret. Tonight we find out what ridiculous story they made!</p>
+  <p class="sub">The stories are in! Everyone sent their words in secret, and here is the ridiculous story each one made. 😂</p>
   <div class="stories" id="stories"></div>
 </div></section>
 
@@ -204,10 +211,13 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   // in the same order as the prompts. Leave story "" until the reveal.
   const STORIES = {
     prompts: ["A noun","An adjective","A verb ending in ING","A silly action","A type of food","An animal","A place","An unusual gift","A number","A surprised yell"],
-    story: "",
-    answers: { Jake: [], Maren: [], Colt: [] }
+    story: "A Very Unusual Baisherb Christmas\n\nIt was Christmas Eve, and Santa had just discovered a [1] stuck in his chimney. Feeling particularly [2], he decided to spend the next hour [3].\nMeanwhile, the Baisherbs were preparing for Christmas by attempting to [4] while eating [5].\nSuddenly, [6] appeared at the front door with an urgent message from [7].\nApparently, Santa had accidentally delivered [8] to every house in the neighborhood!\nIt took [9] elves to fix the situation.\nWhen Santa finally arrived at the Baisherb house, everyone jumped up and yelled, \"[10]!\"\nAnd that is why Christmas at the Baisherb house will never be the same again.\n🎄 THE END 🎄",
+    answers: {"Jake": ["rubber chicken", "soggy", "pooping", "moonwalk across the roof in snow boots", "a fruitcake the size of a car tire", "Perry the Platypus", "the North Pole supply closet", "GTA 6, but Santa is robbing kids", "420,069,067", "JINGLE MY BELLS"], "Maren": ["ping pong ball", "sweaty", "slithering", "belly flop", "cornmeal", "a skunk", "prison", "cabbage", "83", "WAKA WAKA!"], "Colt": ["sandal", "slippery", "sliding", "fall", "banh mi", "a porpoise", "Jumpstreet", "quail eggs", "36", "WOWZERS"], "Chris": ["toilet", "bright", "whirling", "do an antic", "spaghetti", "a platypus", "Sambio, Papua New Guinea", "a rooster salt & pepper shaker", "6,784", "OH SHHH… *BLEEP* 🤬!!"], "Cydny": ["Christmas tree", "unemployed", "flapping", "arrest Rudolf", "ham", "a possum", "the Walmart parking lot", "a taxidermy raccoon", "51", "WHAT IS THAT"], "Braden": ["piece of paper", "angry", "adding", "pet Ryder", "Ryder's dog food", "a pug", "Ryder's puggie bed", "Ryder's twin brother", "72", "AH SHHH… *BLEEP* 🤬!"]}
+  ,
+    originals: { Emma: "🎄 The Christmas Disaster of 2026 💔\nIt was Christmas Eve, and everyone was gathered around the Christmas tree in the living room.\nEveryone had [[ugly Christmas sweaters]] on and the [[weirdest-shaped hats]]. The worst part about it was that everyone thought their outfits were amazing!\nExcept Chris. He pointed out that everyone looked absolutely [[ridiculous]] and crazy, without a single care in the world that his words could be offensive.\nHe had especially come after Braden. Braden was wearing the most jolly, adorable sweater with excessive jingle bells and festive dog decorations that ended up having [[pug butts]] on it!\n“That sweater has gotta be the weirdest thing I have EVER seen in my life. Where did you even manage to find that atrocious thing?!” Chris exclaimed.\n“I ordered it off [[Temu]], of course. It’s probably one of my favorite pieces of clothing now!” Braden explained proudly.\nEmma, who had been standing beside Braden, couldn’t help but laugh. She knew Chris was about to get a taste of his own medicine.\nChelsea suddenly disappeared into the bedroom. Nobody thought much of it until she returned carrying what looked like a giant red and green [[mailbox]].\n“CHRIS! I GOT YOU SOMETHING!” she shouted.\nChris looked suspiciously at the object. “What in the world is that?”\n“YOUR CHRISTMAS SWEATER!”\nBefore Chris could escape, Chelsea pulled out the most ridiculously [[sparkly]] sweater anyone had ever laid eyes on. It had flashing lights, [[67]] tiny jingle bells, a dancing Santa, and a giant [[reindeer with googly eyes]] on the front.\n“Absolutely not. I am NOT wearing that,” Chris protested.\n“Oh yes, you are!” Chelsea replied, already pulling it over his head.\nAfter a brief [[wrestling match]], Chelsea successfully squeezed the sweater onto Chris. He stood there looking like a walking Christmas decoration that had been [[struck by lightning]].\nCydny immediately pulled out her phone to record him.\n“PLEASE tell me you’re posting that,” Emma laughed.\nThat’s when Jake, Braden’s brother, walked into the living room. He took one look at Chris and immediately started laughing so hard he had to hold onto the doorframe.\n“[[WHAT IS THAT?! A CHRISTMAS TREE WITH LEGS?!]]” Jake yelled.\nBraden, who was already struggling to breathe from laughing, decided this was the perfect opportunity to make things worse.\n“Wait, Jake. We need to get Chris a matching hat!”\nJake disappeared into the kitchen and returned wearing a Santa hat that was approximately three times too big for his head. He placed it on Chris and stepped back to admire his work.\n“Perfect. Now he looks like the [[manager of Christmas]].”\nChris stared at them.\n“I genuinely cannot stand either of you.”\nChelsea, meanwhile, was absolutely thrilled with her decorating skills.\nJust when everyone thought the situation couldn’t get any worse, Jake announced that he had a surprise gift for the family. He reached behind the couch and pulled out a [[Santa booty shaking animatronic]].\nNobody spoke.\n“Why do you HAVE that?” Emma asked meanwhile chuckling.\n“He’s joining us for Christmas,” Jake replied.\nJake then started dancing with it, [[twerking]].\nMaren walked into the room carrying a plate of [[Christmas cookies]], stopped, looked at the scene, and slowly turned around.\n“I’m just going to pretend I didn’t see any of that.”\nChelsea announced that everyone was going to take Christmas pictures at [[JCPenny]].\nChris looked horrified.\n“You’re telling me I’m supposed to go to JCPenny dressed like a Christmas tree with Jake and that Santa in the backseat?”\n“YES!” Chelsea answered enthusiastically.\nWhen they arrived, Chelsea positioned everyone perfectly for a family picture. Braden and Jake stood beside Chris, both wearing ridiculous Christmas hats. Emma stood next to Braden, Cydny held the phone, and Maren was trying her hardest not to laugh.\nJust as the camera flashed, Jake accidentally stepped on Chris’s jingle bells, causing the entire sweater to light up like a [[Christmas parade]].\nChris jumped, and got startled.\nThe picture captured everything perfectly, including Chris’ shocked face.\nChelsea immediately declared it her new favorite family photo.\nAnd that was how Christmas 2026 became the year Chris learned never to insult anyone’s Christmas sweater, Braden and Jake became the family’s most troublesome duo, Chelsea became a professional Christmas stylist, Cydny became the family photographer, Maren questioned every decision that brought her there, and Emma realized she had officially joined the craziest family on the planet.\nTHE END. I hope you can enjoy this, no AI whatsoever.🎄😂" }
   };
   const KIDS = {Jake:"#e1352b",Emma:"#e46ea0",Colt:"#2f9e6a",Maren:"#f08a24"};
+  const GUESTS = {Chris:"#2a8fbd",Cydny:"#8e5bd6",Braden:"#b0703a"};
 
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const money = p => { const m = /\$(\d+(?:\.\d+)?)/.exec(p); return m ? +m[1] : 0; };
@@ -288,7 +298,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   // Stories section (hidden until there's something to show)
   if (STORIES) document.getElementById("stories").innerHTML = Object.keys(STORIES.answers).map(k=>{
     const a = STORIES.answers[k] || [];
-    const c = KIDS[k] || "#b07a85";
+    const c = KIDS[k] || GUESTS[k] || "#b07a85";
     let body;
     if (STORIES.story && a.length){
       const fill = t => esc(t).replace(/\[(\d+)\]/g,(m,i)=>a[i-1]?`<mark>${esc(a[i-1])}</mark>`:"____");
@@ -297,6 +307,17 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     } else body = `<p class="wait">${a.length?"Answers are in! Story reveal coming tonight 👀":"Waiting on answers… deadline is 8 PM tonight ⏰"}</p>`;
     const list = a.length && STORIES.story ? `<details><summary>${esc(k)}'s answers</summary><dl>${STORIES.prompts.map((p,i)=>`<dt>${esc(p)}</dt><dd>${esc(a[i]||"")}</dd>`).join("")}</dl></details>` : "";
     return `<div class="story" style="--c:${c}"><h3>${esc(k)}</h3>${body}${list}</div>`;
+  }).join("") + Object.entries(STORIES.originals||{}).map(([k,txt])=>{
+    const c = KIDS[k] || "#b07a85";
+    const hl = t => esc(t).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>');
+    const lines = txt.split("\n").map(l=>l.trim()).filter(Boolean);
+    const paras = lines.slice(1).map(l=>`<p class="txt">${hl(l)}</p>`);
+    return `<div class="story award" style="--c:${c}">
+      <span class="ribbon">🏅 Most Creative Storyteller</span>
+      <h3>${esc(k)}</h3>
+      <p class="note">${esc(k)} skipped the fill in the blanks and wrote a whole original story instead, starring the entire family! Her best words are highlighted.</p>
+      <h4 class="st">${hl(lines[0])}</h4>${paras.slice(0,4).join("")}
+      <details class="more-story"><summary>Keep reading ${esc(k)}'s story 📖</summary>${paras.slice(4).join("")}</details></div>`;
   }).join("");
 }
 </script>
