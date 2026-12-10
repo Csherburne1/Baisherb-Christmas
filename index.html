@@ -245,9 +245,11 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   const decided = DAYS.filter(d=>KIDS[d[3]]).length;
   document.getElementById("lbsub").textContent = `${decided} challenges won so far. Who will win the crown on Dec 27th?`;
   const ord = ["1st","2nd","3rd","4th","5th"];
-  let place = 0;
-  document.getElementById("podium").innerHTML = stats.map((s,i)=>{
-    if (i>0 && s.wins<stats[i-1].wins) place=i;
+  // top 3 places only (ties share a place)
+  let p = 0;
+  stats.forEach((s,i)=>{ if (i>0 && s.wins<stats[i-1].wins) p=i; s.place=p; });
+  document.getElementById("podium").innerHTML = stats.filter(s=>s.place<3 && s.wins>0).map(s=>{
+    const place = s.place;
     const loot = [s.venmo?`<strong>$${s.venmo}</strong> in Venmo`:"", ...s.other.map(o=>`<strong>${esc(o)}</strong>`)].filter(Boolean).join(" + ") || "No loot yet, keep going!";
     return `<div class="kid${place===0&&s.wins>0?" lead":""}" style="--c:${KIDS[s.n]}">
       <div class="rank">${ord[place]} place</div>
