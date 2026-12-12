@@ -195,6 +195,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 {
   // Update this list each day: [day, challenge, prize, winner]
   // Winner: a name, "Pending", or "" for no winner
+  // Optional 6th item: the name of someone being celebrated (no winner that day)
   const DAYS = [
     [1,"Christmas Spirit GIF","$10 Venmo","Jake"],
     [2,"Christmas Hot Takes","Just for fun 🎄",""],
@@ -206,7 +207,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     [8,"Candy Cane Jar Guess","$10 Venmo","Jake"],
     [9,"Christmas Mad Libs","$20 DoorDash gift card","Braden","tales"],
     [10,"Day 10 Challenge","$10 Venmo","Maren"],
-    [11,"Day 11 Challenge","Prize TBD","Maren"]
+    [11,"Celebrating Maren's Texas State Graduation! 🎓","No prizes today, just lots of Baisherb family love ❤️","",null,"Maren"]
   ];
 
   // Day 9 Mad Libs. In the story, write the blanks as [1] through [10]
@@ -268,9 +269,10 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   const bonus = [];
   for (let n=1;n<=27;n++){
     const d = byDay[n], w = d ? d[3] : "";
-    const c = KIDS[w] ? KIDS[w] : /pending/i.test(w||"") ? "#c48a00" : "";
+    const hon = d && d[5];
+    const c = KIDS[w] ? KIDS[w] : hon ? (KIDS[hon]||"#c48a00") : /pending/i.test(w||"") ? "#c48a00" : "";
     const cls = (d?"open":"wrapped") + (n===25&&!d?" xmas":"") + (n===27&&!d?" fam":"") + (n===todayNum?" today":"");
-    const tag = d ? `<i>${KIDS[w]?esc(w):/pending/i.test(w)?"⏳":"All 🎄"}</i>` : "";
+    const tag = d ? `<i>${KIDS[w]?esc(w):hon?"🎓 "+esc(hon):/pending/i.test(w)?"⏳":"All 🎄"}</i>` : "";
     const label = n===25&&!d ? "25🎄" : n===27&&!d ? `<small>Dec 27</small><em>All together! 🎉</em>` : n>25&&!d ? `<small>Dec</small>${n}` : n;
     (n>25?bonus:doors).push(`<button type="button" class="door ${cls}" data-n="${n}" ${c?`style="--c:${c}"`:""} aria-label="Day ${n}"><span>${label}</span>${tag}</button>`);
   }
@@ -289,6 +291,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     }
     const w = d[3];
     const win = KIDS[w] ? `<span class="win" style="--c:${KIDS[w]}">🏆 ${esc(w)} won!</span>`
+      : d[5] ? `<span class="win" style="--c:${KIDS[d[5]]||"#c48a00"}">🎉 Congratulations, ${esc(d[5])}!</span>`
       : /pending/i.test(w) ? `<span class="win" style="--c:#c48a00">⏳ Winner pending</span>`
       : `<span class="win">Everybody wins</span>`;
     const more = d[4] ? `<a class="more" href="#${d[4]}">📖 Read the stories</a>` : "";
