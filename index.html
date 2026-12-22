@@ -178,6 +178,41 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   <div class="stories" id="stories"></div>
 </div></section>
 
+<style>
+.gb{background:var(--red);color:#fff}
+.gb h2{font-size:clamp(32px,5vw,46px)}
+.gb .sub{font-weight:700;opacity:.92;margin:6px 0 22px}
+.secrets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.secret{background:#fff;color:#3a0b10;border-radius:18px;padding:14px 16px;border-top:8px solid var(--c)}
+.secret b{font:400 22px/1.1 "Lilita One",sans-serif;color:var(--c)}
+.secret p{margin:6px 0 0;font-size:16px;line-height:1.45}
+.secret small{display:block;margin-top:6px;color:#8a4a55;font-weight:700;font-size:14px}
+.twist,.results,.notes{background:#fff;color:#3a0b10;border-radius:20px;padding:16px 18px;margin-top:16px}
+.twist{background:#ffd84d}
+.gb h3{font-size:24px;color:var(--red);margin:0 0 10px}
+.score{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:8px 0}
+.score b{font:400 20px/1 "Lilita One",sans-serif;color:var(--c)}
+.score .bar{height:12px;border-radius:99px;background:#f6dbe2;overflow:hidden}
+.score .bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.score span{font-weight:800;text-align:right}
+.notes ul{margin:0;padding-left:20px}.notes li{margin:6px 0}
+.champ{margin-top:12px;display:inline-block;background:var(--pink);color:#fff;font-weight:800;border-radius:16px;padding:8px 16px}
+</style>
+<section class="band gb" id="guess"><div class="wrap">
+  <h2>Guess the Baisherb: The Big Reveal 🕵️</h2>
+  <p class="sub">Days 15 to 17. Everyone sent one secret fact, then we all guessed who said what. Here's how well we really know each other!</p>
+  <div class="secrets" id="secrets"></div>
+  <div class="twist"><h3>🚨 Plot twist!</h3>Colt didn't submit an entry, making him the only Baisherb who successfully kept his secret a secret. Well played, Colt. 😂</div>
+  <div class="results"><h3>📊 Official results</h3><div id="scores"></div>
+    <span class="champ">🏆 Maren and Emma tied, and Emma won the $20 Venmo drawing!</span></div>
+  <div class="notes"><h3>👀 A few observations from the judges</h3><ul>
+    <li>Apparently Braden's hatred of coffee is the worst kept secret in the family. Everyone got it right. ☕</li>
+    <li>Nobody correctly identified Cyd's secret, making her our international woman of mystery. 🕶️</li>
+    <li>Colt managed to receive two guesses for the same confession without even participating. 😂</li>
+    <li>Jake's reign of financial terror has temporarily come to an end. 💰</li>
+  </ul></div>
+</div></section>
+
 <footer class="band foot"><div class="wrap">
   <b>For unto you is born this day a Savior</b>
   Luke 2:11 &middot; Merry Christmas, Baisherbs!
@@ -203,9 +238,9 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     [12,"Faith Sunday: The Christmas Story in Emojis ✝️","$10 Venmo (random drawing)","Colt"],
     [13,"A Christmas Gift to Remember 🎁","No prizes tonight, just a trip down memory lane",""],
     [14,"Day off 😴","No challenge today","Skip"],
-    [15,"Guess the Baisherb 🕵️ Round 1: send your secret fact","Double day prize on Day 17",""],
-    [16,"Guess the Baisherb 🕵️ Round 1 continues","Double day prize on Day 17",""],
-    [17,"Guess the Baisherb 🕵️ The Big Reveal","$20 Venmo (double day prize)","Emma"],
+    [15,"Guess the Baisherb 🕵️ Round 1: send your secret fact","Double day prize on Day 17","","guess"],
+    [16,"Guess the Baisherb 🕵️ Round 1 continues","Double day prize on Day 17","","guess"],
+    [17,"Guess the Baisherb 🕵️ The Big Reveal","$20 Venmo (double day prize)","Emma","guess"],
     [18,"Day off 😴","No challenge today","Skip"],
     [19,"Celebrating Jake's Graduation! 🎓","No prizes today, just lots of Baisherb family love ❤️","",null,"Jake"],
     [20,"Day off 😴","No challenge today","Skip"],
@@ -301,7 +336,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
       : w==="Skip" ? `<span class="win">😴 The Christmas Chaos Coordinators took a breather</span>`
       : /pending/i.test(w) ? `<span class="win" style="--c:#c48a00">⏳ Winner pending</span>`
       : `<span class="win">Everybody wins</span>`;
-    const more = d[4] ? `<a class="more" href="#${d[4]}">📖 Read the stories</a>` : "";
+    const more = d[4] ? `<a class="more" href="#${d[4]}">${d[4]==="guess"?"🕵️ See the big reveal":"📖 Read the stories"}</a>` : "";
     detEl.innerHTML = `<small>Day ${n}</small><h3>${esc(d[1])}</h3><p>Prize: ${esc(d[2])}</p>${win}${more}`;
   };
   document.getElementById("list").addEventListener("click", e=>{ const b=e.target.closest(".door"); if(b) show(+b.dataset.n); });
@@ -333,6 +368,21 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
       <h4 class="st">${hl(lines[0])}</h4>${paras.slice(0,4).join("")}
       <details class="more-story"><summary>Keep reading ${esc(k)}'s story 📖</summary>${paras.slice(4).join("")}</details></div>`;
   }).join("");
+  // Guess the Baisherb reveal
+  const SECRETS = [
+    ["Braden","☕","Braden thinks coffee is disgusting.",""],
+    ["Maren","🌟","Maren has met Brad Pitt and his mother on two separate occasions.","We're going to need the full story on this one!"],
+    ["Chris","📖","Chris claims he's an open book and has absolutely no secrets.","The judges remain skeptical."],
+    ["Jake","🚽","Jake had a little bathroom emergency in first grade and didn't quite make it to the toilet.","We appreciate your vulnerability, Jake."],
+    ["Chelsea","🎲","Chelsea has never actually finished a game of Monopoly.","Has anyone?!"],
+    ["Cydny","🛠️","Cyd would rather do hands-on work and get dirty than sit in an office all day.",""],
+    ["Emma","☁️","Emma is usually on cloud nine.","And we love that for her!"]
+  ];
+  const SCORES = [["Maren",4],["Emma",4],["Jake",3]];
+  document.getElementById("secrets").innerHTML = SECRETS.map(([n,e,t,note])=>
+    `<div class="secret" style="--c:${KIDS[n]||"#c48a00"}"><b>${e} ${esc(n)}</b><p>${esc(t)}</p>${note?`<small>${esc(note)}</small>`:""}</div>`).join("");
+  document.getElementById("scores").innerHTML = SCORES.map(([n,v])=>
+    `<div class="score" style="--c:${KIDS[n]}"><b>${esc(n)}</b><div class="bar"><i style="width:${v/7*100}%"></i></div><span>${v}/7</span></div>`).join("");
 }
 </script>
 </body>
