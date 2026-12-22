@@ -210,8 +210,13 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     [11,"Celebrating Maren's Texas State Graduation! 🎓","No prizes today, just lots of Baisherb family love ❤️","",null,"Maren"],
     [12,"Faith Sunday: The Christmas Story in Emojis ✝️","$10 Venmo (random drawing)","Colt"],
     [13,"A Christmas Gift to Remember 🎁","No prizes tonight, just a trip down memory lane",""],
-    [15,"Guess the Baisherb 🕵️ (double day)","$20 Venmo","Emma"],
-    [16,"Guess the Baisherb 🕵️ (round 2 of the double day)","Counted with Day 15",""],
+    [14,"Day off 😴","No challenge today","Skip"],
+    [15,"Guess the Baisherb 🕵️ Round 1: send your secret fact","Double day prize on Day 17",""],
+    [16,"Guess the Baisherb 🕵️ Round 1 continues","Double day prize on Day 17",""],
+    [17,"Guess the Baisherb 🕵️ The Big Reveal","$20 Venmo (double day prize)","Emma"],
+    [18,"Day off 😴","No challenge today","Skip"],
+    [19,"Celebrating Jake's Graduation! 🎓","No prizes today, just lots of Baisherb family love ❤️","",null,"Jake"],
+    [20,"Day off 😴","No challenge today","Skip"],
     [21,"Christmas Emoji Roulette 📱","$10 Venmo (random drawing)","Pending"]
   ];
 
@@ -240,7 +245,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   const sleeps = daysLeft===0 ? "" : `<div><b>${daysLeft}</b><span>${daysLeft===1?"sleep":"sleeps"} till Christmas</span></div>`;
   document.getElementById("count").innerHTML = daysLeft===0
     ? `<div><b>🎄</b><span>Merry Christmas!</span></div>`
-    : sleeps + `<div><b>${DAYS.length}</b><span>challenges sent</span></div>`;
+    : sleeps + `<div><b>${DAYS.filter(d=>d[3]!=="Skip").length}</b><span>challenges sent</span></div>`;
 
   // leaderboard
   const stats = Object.keys(KIDS).map(n=>{
@@ -277,7 +282,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     const hon = d && d[5];
     const c = KIDS[w] ? KIDS[w] : hon ? (KIDS[hon]||"#c48a00") : /pending/i.test(w||"") ? "#c48a00" : "";
     const cls = (d?"open":"wrapped") + (n===25&&!d?" xmas":"") + (n===27&&!d?" fam":"") + (n===todayNum?" today":"");
-    const tag = d ? `<i>${KIDS[w]?esc(w):hon?"🎓 "+esc(hon):/pending/i.test(w)?"⏳":"All 🎄"}</i>` : "";
+    const tag = d ? `<i>${KIDS[w]?esc(w):hon?"🎓 "+esc(hon):w==="Skip"?"Day off":/pending/i.test(w)?"⏳":"All 🎄"}</i>` : "";
     const label = n===25&&!d ? "25🎄" : n===27&&!d ? `<small>Dec 27</small><em>All together! 🎉</em>` : n>25&&!d ? `<small>Dec</small>${n}` : n;
     (n>25?bonus:doors).push(`<button type="button" class="door ${cls}" data-n="${n}" ${c?`style="--c:${c}"`:""} aria-label="Day ${n}"><span>${label}</span>${tag}</button>`);
   }
@@ -297,6 +302,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     const w = d[3];
     const win = KIDS[w] ? `<span class="win" style="--c:${KIDS[w]}">🏆 ${esc(w)} won!</span>`
       : d[5] ? `<span class="win" style="--c:${KIDS[d[5]]||"#c48a00"}">🎉 Congratulations, ${esc(d[5])}!</span>`
+      : w==="Skip" ? `<span class="win">😴 The Christmas Chaos Coordinators took a breather</span>`
       : /pending/i.test(w) ? `<span class="win" style="--c:#c48a00">⏳ Winner pending</span>`
       : `<span class="win">Everybody wins</span>`;
     const more = d[4] ? `<a class="more" href="#${d[4]}">📖 Read the stories</a>` : "";
