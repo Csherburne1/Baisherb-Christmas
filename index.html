@@ -260,7 +260,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   const ord = ["1st","2nd","3rd","4th","5th"];
   // top 3 places only (ties share a place)
   let p = 0;
-  stats.forEach((s,i)=>{ if (i>0 && s.wins<stats[i-1].wins) p=i; s.place=p; });
+  stats.forEach((s,i)=>{ if (i>0 && s.wins<stats[i-1].wins) p++; s.place=p; });
   document.getElementById("podium").innerHTML = stats.filter(s=>s.place<3 && s.wins>0).map(s=>{
     const place = s.place;
     const loot = [s.venmo?`<strong>$${s.venmo}</strong> in Venmo`:"", ...s.other.map(o=>`<strong>${esc(o)}</strong>`)].filter(Boolean).join(" + ") || "No loot yet, keep going!";
