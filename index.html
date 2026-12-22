@@ -94,6 +94,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 .row .wins{grid-column:3;grid-row:1/3;text-align:center;min-width:48px}
 .row .wins b{display:block;font:400 34px/1 "Lilita One",sans-serif;color:var(--c)}
 .row .wins span{font-size:12px;font-weight:800;color:var(--soft)}
+.row .who .grinch{background:#3f9b2e}
 .row.top{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,transparent),transparent);border-radius:16px;margin:0 -10px;padding-inline:10px}
 </style>
 <section class="band lb"><div class="wrap">
@@ -253,13 +254,15 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   let p = 0;
   stats.forEach((s,i)=>{ if (i>0 && s.wins<stats[i-1].wins) p++; s.place=p; });
   const medals = ["🥇","🥈","🥉"];
+  // fun name badges on the leaderboard
+  const BADGES = {Chris:"💚 Resident Grinch 😒"};
   document.getElementById("podium").innerHTML = stats.map(s=>{
     const place = s.place;
     const loot = [s.venmo?`<strong>$${s.venmo}</strong> in Venmo`:"", ...s.other.map(o=>`<strong>${esc(o)}</strong>`)].filter(Boolean).join(" + ") || "No loot yet, keep going!";
     const medal = s.wins>0 && medals[place] ? medals[place] : ord[place];
     return `<div class="row${place===0&&s.wins>0?" top":""}" style="--c:${KIDS[s.n]}">
       <div class="medal" title="${ord[place]} place">${medal}</div>
-      <div class="who"><b>${esc(s.n)}</b>${place===0&&s.wins>0?'<span class="crown">👑 Leader</span>':""}</div>
+      <div class="who"><b>${esc(s.n)}</b>${place===0&&s.wins>0?'<span class="crown">👑 Leader</span>':""}${BADGES[s.n]?`<span class="crown grinch">${esc(BADGES[s.n])}</span>`:""}</div>
       <div class="wins"><b>${s.wins}</b><span>${s.wins===1?"win":"wins"}</span></div>
       <div class="bar"><i style="width:${s.wins/top*100}%"></i></div>
       <div class="loot">${loot}</div></div>`;
