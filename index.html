@@ -80,30 +80,21 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 <style>
 .lb h2{font-size:clamp(32px,5vw,46px);color:var(--red);margin-bottom:6px}
 .lb .sub{color:var(--soft);font-weight:700;margin:0 0 24px}
-.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
-.kid{background:var(--card);border:4px solid var(--c);border-radius:24px;padding:20px 22px;position:relative;box-shadow:0 8px 0 var(--c)}
-.kid.lead::after{content:"LEADER";position:absolute;top:-14px;right:18px;background:var(--red);color:#fff;font:400 15px/1 "Lilita One",sans-serif;padding:7px 12px;border-radius:999px;transform:rotate(4deg)}
-.kid .rank{font:400 18px/1 "Lilita One",sans-serif;color:var(--c)}
-.kid h3{font-size:40px;margin:4px 0 10px}
-.kid .wins{display:flex;align-items:baseline;gap:8px}
-.kid .wins b{font:400 54px/1 "Lilita One",sans-serif;color:var(--c)}
-.kid .wins span{font-weight:800}
-.bar{height:14px;border-radius:99px;background:var(--line);margin:12px 0;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .8s}
-.kid .loot{font-weight:700;color:var(--soft);font-size:15px}
-.kid .loot strong{color:var(--ink)}
-@media(max-width:600px){
-  .podium{gap:14px}
-  .kid{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:14px 18px;border-width:3px;box-shadow:0 5px 0 var(--c)}
-  .kid .rank{font-size:15px;grid-column:1}
-  .kid h3{font-size:30px;margin:2px 0 0;grid-column:1}
-  .kid .wins{grid-column:2;grid-row:1/3;flex-direction:column;align-items:center;gap:0}
-  .kid .wins b{font-size:44px}
-  .kid .wins span{font-size:13px}
-  .kid .bar,.kid .loot{grid-column:1/-1}
-  .kid .bar{height:10px;margin:10px 0 6px}
-  .kid.lead::after{font-size:13px;top:-12px;right:auto;left:110px}
-}
+.podium{background:var(--card);border-radius:24px;padding:8px clamp(12px,3vw,22px);box-shadow:0 8px 0 var(--red);max-width:760px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 0;border-bottom:2px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row .medal{font:400 26px/1 "Lilita One",sans-serif;text-align:center;color:var(--soft)}
+.row .who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.row .who b{font:400 24px/1.1 "Lilita One",sans-serif;color:var(--c)}
+.row .who .crown{font-size:13px;font-weight:800;background:var(--red);color:#fff;border-radius:999px;padding:3px 9px}
+.row .bar{grid-column:2;height:10px;border-radius:99px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.row .bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .8s}
+.row .loot{grid-column:2/-1;font-size:14px;font-weight:700;color:var(--soft)}
+.row .loot strong{color:var(--ink)}
+.row .wins{grid-column:3;grid-row:1/3;text-align:center;min-width:48px}
+.row .wins b{display:block;font:400 34px/1 "Lilita One",sans-serif;color:var(--c)}
+.row .wins span{font-size:12px;font-weight:800;color:var(--soft)}
+.row.top{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,transparent),transparent);border-radius:16px;margin:0 -10px;padding-inline:10px}
 </style>
 <section class="band lb"><div class="wrap">
   <h2>Leaderboard</h2>
@@ -261,12 +252,14 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
   // everyone, ties share a place
   let p = 0;
   stats.forEach((s,i)=>{ if (i>0 && s.wins<stats[i-1].wins) p++; s.place=p; });
+  const medals = ["🥇","🥈","🥉"];
   document.getElementById("podium").innerHTML = stats.map(s=>{
     const place = s.place;
     const loot = [s.venmo?`<strong>$${s.venmo}</strong> in Venmo`:"", ...s.other.map(o=>`<strong>${esc(o)}</strong>`)].filter(Boolean).join(" + ") || "No loot yet, keep going!";
-    return `<div class="kid${place===0&&s.wins>0?" lead":""}" style="--c:${KIDS[s.n]}">
-      <div class="rank">${ord[place]} place</div>
-      <h3>${esc(s.n)}</h3>
+    const medal = s.wins>0 && medals[place] ? medals[place] : ord[place];
+    return `<div class="row${place===0&&s.wins>0?" top":""}" style="--c:${KIDS[s.n]}">
+      <div class="medal" title="${ord[place]} place">${medal}</div>
+      <div class="who"><b>${esc(s.n)}</b>${place===0&&s.wins>0?'<span class="crown">👑 Leader</span>':""}</div>
       <div class="wins"><b>${s.wins}</b><span>${s.wins===1?"win":"wins"}</span></div>
       <div class="bar"><i style="width:${s.wins/top*100}%"></i></div>
       <div class="loot">${loot}</div></div>`;
