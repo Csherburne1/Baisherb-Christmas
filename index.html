@@ -273,7 +273,8 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     [20,"Day off 😴","No challenge today","Skip"],
     [21,"Christmas Emoji Roulette 📱","$10 Venmo (random drawing)","Chris"],
     [22,"Christmas Camera Roll Challenge 📸","$10 Venmo (random drawing)","Colt"],
-    [23,"Emma Comes to Texas Day! 🤠 Dream Christmas destination 🌎","Just for fun (not a financial commitment 😂)",""]
+    [23,"Emma Comes to Texas Day! 🤠 Dream Christmas destination 🌎","Just for fun (not a financial commitment 😂)",""],
+    [27,"Crowning day! Rock, paper, scissors showdown ✊✋✌️ Jake takes the crown 👑","1st place trophy 🏆 (Colt 2nd 🥈, Emma 3rd 🥉)","",null,null,"👑 Jake"]
   ];
 
   // Day 9 Mad Libs. In the story, write the blanks as [1] through [10]
@@ -286,6 +287,8 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     originals: { Emma: "🎄 The Christmas Disaster of 2026 💔\nIt was Christmas Eve, and everyone was gathered around the Christmas tree in the living room.\nEveryone had [[ugly Christmas sweaters]] on and the [[weirdest-shaped hats]]. The worst part about it was that everyone thought their outfits were amazing!\nExcept Chris. He pointed out that everyone looked absolutely [[ridiculous]] and crazy, without a single care in the world that his words could be offensive.\nHe had especially come after Braden. Braden was wearing the most jolly, adorable sweater with excessive jingle bells and festive dog decorations that ended up having [[pug butts]] on it!\n“That sweater has gotta be the weirdest thing I have EVER seen in my life. Where did you even manage to find that atrocious thing?!” Chris exclaimed.\n“I ordered it off [[Temu]], of course. It’s probably one of my favorite pieces of clothing now!” Braden explained proudly.\nEmma, who had been standing beside Braden, couldn’t help but laugh. She knew Chris was about to get a taste of his own medicine.\nChelsea suddenly disappeared into the bedroom. Nobody thought much of it until she returned carrying what looked like a giant red and green [[mailbox]].\n“CHRIS! I GOT YOU SOMETHING!” she shouted.\nChris looked suspiciously at the object. “What in the world is that?”\n“YOUR CHRISTMAS SWEATER!”\nBefore Chris could escape, Chelsea pulled out the most ridiculously [[sparkly]] sweater anyone had ever laid eyes on. It had flashing lights, [[67]] tiny jingle bells, a dancing Santa, and a giant [[reindeer with googly eyes]] on the front.\n“Absolutely not. I am NOT wearing that,” Chris protested.\n“Oh yes, you are!” Chelsea replied, already pulling it over his head.\nAfter a brief [[wrestling match]], Chelsea successfully squeezed the sweater onto Chris. He stood there looking like a walking Christmas decoration that had been [[struck by lightning]].\nCydny immediately pulled out her phone to record him.\n“PLEASE tell me you’re posting that,” Emma laughed.\nThat’s when Jake, Braden’s brother, walked into the living room. He took one look at Chris and immediately started laughing so hard he had to hold onto the doorframe.\n“[[WHAT IS THAT?! A CHRISTMAS TREE WITH LEGS?!]]” Jake yelled.\nBraden, who was already struggling to breathe from laughing, decided this was the perfect opportunity to make things worse.\n“Wait, Jake. We need to get Chris a matching hat!”\nJake disappeared into the kitchen and returned wearing a Santa hat that was approximately three times too big for his head. He placed it on Chris and stepped back to admire his work.\n“Perfect. Now he looks like the [[manager of Christmas]].”\nChris stared at them.\n“I genuinely cannot stand either of you.”\nChelsea, meanwhile, was absolutely thrilled with her decorating skills.\nJust when everyone thought the situation couldn’t get any worse, Jake announced that he had a surprise gift for the family. He reached behind the couch and pulled out a [[Santa booty shaking animatronic]].\nNobody spoke.\n“Why do you HAVE that?” Emma asked meanwhile chuckling.\n“He’s joining us for Christmas,” Jake replied.\nJake then started dancing with it, [[twerking]].\nMaren walked into the room carrying a plate of [[Christmas cookies]], stopped, looked at the scene, and slowly turned around.\n“I’m just going to pretend I didn’t see any of that.”\nChelsea announced that everyone was going to take Christmas pictures at [[JCPenny]].\nChris looked horrified.\n“You’re telling me I’m supposed to go to JCPenny dressed like a Christmas tree with Jake and that Santa in the backseat?”\n“YES!” Chelsea answered enthusiastically.\nWhen they arrived, Chelsea positioned everyone perfectly for a family picture. Braden and Jake stood beside Chris, both wearing ridiculous Christmas hats. Emma stood next to Braden, Cydny held the phone, and Maren was trying her hardest not to laugh.\nJust as the camera flashed, Jake accidentally stepped on Chris’s jingle bells, causing the entire sweater to light up like a [[Christmas parade]].\nChris jumped, and got startled.\nThe picture captured everything perfectly, including Chris’ shocked face.\nChelsea immediately declared it her new favorite family photo.\nAnd that was how Christmas 2026 became the year Chris learned never to insult anyone’s Christmas sweater, Braden and Jake became the family’s most troublesome duo, Chelsea became a professional Christmas stylist, Cydny became the family photographer, Maren questioned every decision that brought her there, and Emma realized she had officially joined the craziest family on the planet.\nTHE END. I hope you can enjoy this, no AI whatsoever.🎄😂" }
   };
   const KIDS = {Jake:"#e1352b",Emma:"#e46ea0",Colt:"#2f9e6a",Maren:"#f08a24",Braden:"#b0703a",Chris:"#2a8fbd",Cydny:"#8e5bd6"};
+  // Final trophies (Jake won the rock, paper, scissors tiebreaker on Dec 27)
+  const FINAL = ["Jake","Colt","Emma"];
   const GUESTS = {Chris:"#2a8fbd",Cydny:"#8e5bd6"};
 
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -309,24 +312,24 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     const venmo = won.filter(d=>/venmo/i.test(d[2])).reduce((a,d)=>a+money(d[2]),0);
     const other = won.filter(d=>!/venmo|tbd/i.test(d[2])).map(d=>d[2]);
     return {n,wins:won.length,venmo,other};
-  }).sort((a,b)=>b.wins-a.wins||b.venmo-a.venmo);
+  }).sort((a,b)=>b.wins-a.wins||(FINAL.indexOf(a.n)<0?99:FINAL.indexOf(a.n))-(FINAL.indexOf(b.n)<0?99:FINAL.indexOf(b.n))||b.venmo-a.venmo);
   const top = Math.max(1,...stats.map(s=>s.wins));
   const decided = DAYS.filter(d=>KIDS[d[3]]).length;
-  document.getElementById("lbsub").textContent = `${decided} challenges won so far. Who will win the crown on Dec 27th?`;
+  document.getElementById("lbsub").textContent = `${decided} challenges won. Jake and Colt tied at 3 wins, and Jake took the crown in a rock, paper, scissors showdown on Dec 27th! 👑`;
   const ord = ["1st","2nd","3rd","4th","5th","6th","7th"];
   // everyone, ties share a place
   let p = 0;
-  stats.forEach((s,i)=>{ if (i>0 && s.wins<stats[i-1].wins) p++; s.place=p; });
+  stats.forEach((s,i)=>{ const f=FINAL.indexOf(s.n); s.place = f>=0 ? f : 3; });
   const medals = ["🥇","🥈","🥉"];
   // fun name badges on the leaderboard
   const BADGES = {Chris:"💚 Resident Grinch 😒"};
   document.getElementById("podium").innerHTML = stats.map(s=>{
     const place = s.place;
     const loot = [s.venmo?`<strong>$${s.venmo}</strong> in Venmo`:"", ...s.other.map(o=>`<strong>${esc(o)}</strong>`)].filter(Boolean).join(" + ") || "No loot yet, keep going!";
-    const medal = s.wins>0 && medals[place] ? medals[place] : ord[place];
-    return `<div class="row${place===0&&s.wins>0?" top":""}" style="--c:${KIDS[s.n]}">
+    const medal = medals[place] || "🎖️";
+    return `<div class="row${place===0?" top":""}" style="--c:${KIDS[s.n]}">
       <div class="medal" title="${ord[place]} place">${medal}</div>
-      <div class="who"><b>${esc(s.n)}</b>${place===0&&s.wins>0?'<span class="crown">👑 Leader</span>':""}${BADGES[s.n]?`<span class="crown grinch">${esc(BADGES[s.n])}</span>`:""}</div>
+      <div class="who"><b>${esc(s.n)}</b>${place===0?'<span class="crown">👑 2026 Champion</span>':""}${BADGES[s.n]?`<span class="crown grinch">${esc(BADGES[s.n])}</span>`:""}</div>
       <div class="wins"><b>${s.wins}</b><span>${s.wins===1?"win":"wins"}</span></div>
       <div class="bar"><i style="width:${s.wins/top*100}%"></i></div>
       <div class="loot">${loot}</div></div>`;
@@ -342,7 +345,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
     const hon = d && d[5];
     const c = KIDS[w] ? KIDS[w] : hon ? (KIDS[hon]||"#c48a00") : /pending/i.test(w||"") ? "#c48a00" : "";
     const cls = (d?"open":"wrapped") + (n===25&&!d?" xmas":"") + (n===27&&!d?" fam":"") + (n===todayNum?" today":"");
-    const tag = d ? `<i>${KIDS[w]?esc(w):hon?"🎓 "+esc(hon):w==="Skip"?"Day off":/pending/i.test(w)?"⏳":"All 🎄"}</i>` : "";
+    const tag = d ? `<i>${d[6]?esc(d[6]):KIDS[w]?esc(w):hon?"🎓 "+esc(hon):w==="Skip"?"Day off":/pending/i.test(w)?"⏳":"All 🎄"}</i>` : "";
     const label = n===25&&!d ? "25🎄" : n===27&&!d ? `<small>Dec 27</small><em>All together! 🎉</em>` : n>25&&!d ? `<small>Dec</small>${n}` : n;
     (n>25?bonus:doors).push(`<button type="button" class="door ${cls}" data-n="${n}" ${c?`style="--c:${c}"`:""} aria-label="Day ${n}"><span>${label}</span>${tag}</button>`);
   }
@@ -360,7 +363,8 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
       return;
     }
     const w = d[3];
-    const win = KIDS[w] ? `<span class="win" style="--c:${KIDS[w]}">🏆 ${esc(w)} won!</span>`
+    const win = d[6] ? `<span class="win" style="--c:${KIDS.Jake}">👑 Jake is the 2026 champion!</span>`
+      : KIDS[w] ? `<span class="win" style="--c:${KIDS[w]}">🏆 ${esc(w)} won!</span>`
       : d[5] ? `<span class="win" style="--c:${KIDS[d[5]]||"#c48a00"}">🎉 Congratulations, ${esc(d[5])}!</span>`
       : w==="Skip" ? `<span class="win">😴 The Christmas Chaos Coordinators took a breather</span>`
       : /pending/i.test(w) ? `<span class="win" style="--c:#c48a00">⏳ Winner pending</span>`
